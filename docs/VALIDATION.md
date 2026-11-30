@@ -2,7 +2,7 @@
 
 # Validation — nexora-graph
 
-## Fresh packaging-session results (2026-11-30)
+## Local validation results (2026-11-30)
 
 **GCC 16.2.0 / CMake 4.4 / Ninja on Windows:** production-only build PASS; regression and configuration matrix PASS (core, epoch comparison, configuration matrix, snapshot: 4/4). The snapshot regression completed its deterministic one-million-mutation import campaign in 434.06 seconds. Examples PASS (2/2).
 
@@ -12,7 +12,7 @@
 
 ## Historical evidence
 
-Historical assessment reports host and hardware PASS; scientific verdict negative for the assessed hypothesis. These are retained historical results, not tests executed in this session.
+Retained host and hardware records report PASS. The tested scientific hypothesis was not supported; these records are historical.
 
 ## Platform classification
 
