@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: LicenseRef-NEXORA-Evaluation-1.0 */
 #define _POSIX_C_SOURCE 200809L
 #include "temporal_candidates.h"
 

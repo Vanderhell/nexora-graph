@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: LicenseRef-NEXORA-Evaluation-1.0 */
 #include <stdint.h>
 #include <stddef.h>
 /* Independent oracle helper: pair count for a single key. */

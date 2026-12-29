@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: LicenseRef-NEXORA-Evaluation-1.0 */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
@@ -48,8 +49,10 @@ int main(void) {
     memcpy(mut,snapshot,size);mut[64+256*8+2048*8+2048*8]^=1;seal(mut,size);assert(gi_import(b,mut,size)==GI_CORRUPT);
     /* Duplicate a sorted edge key while keeping CRC valid. */
     memcpy(mut,snapshot,size);{size_t entries=64+8*(256+2048+2048+8)+8;memcpy(mut+entries+20,mut+entries,3);}seal(mut,size);assert(gi_import(b,mut,size)==GI_CORRUPT);
-    /* Deterministic serializer mutation fuzzing, with and without valid CRCs. */
+    /* Deterministic serializer mutation fuzzing is built as an opt-in campaign. */
+#ifdef GI_SNAPSHOT_LONG_FUZZ
     {uint32_t r=UINT32_C(0x71f00d31);for(unsigned it=0;it<1000000;it++){gi_stats_data before,after;memcpy(mut,snapshot,size);r=r*1664525u+1013904223u;size_t at=(size_t)r%size;r=r*1664525u+1013904223u;mut[at]^=(uint8_t)(1u<<(r&7u));if(it&1u)seal(mut,size);assert(gi_stats(b,&before)==GI_OK);gi_status st=gi_import(b,mut,size);if(st!=GI_OK){assert(gi_stats(b,&after)==GI_OK);assert(memcmp(&before,&after,sizeof(before))==0);gi_edge e;assert(gi_find_edge(b,1,1,2,&e)==GI_OK&&e.estimated_count==1);}else assert(gi_import(b,snapshot,size)==GI_OK);}}
+#endif
     { void *emptyraw;gi_context *empty=new_context(c,&emptyraw);unchanged_empty(empty);free(emptyraw); }
     /* Failed config and capacity requests do not alter query buffers or models. */
     { gi_change out;memset(&out,0xA5,sizeof(out));gi_change before=out;size_t written=0;assert(gi_compare_epochs(a,b,1,&out,0,&written)==GI_CAPACITY_ERROR);assert(memcmp(&out,&before,sizeof(out))==0); }

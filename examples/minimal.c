@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: LicenseRef-NEXORA-Evaluation-1.0 */
 #include "graph_intelligence.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -5,7 +6,7 @@
 
 int main(void) {
     gi_context *context = NULL;
-    union { max_align_t align; unsigned char bytes[262144]; } arena;
+    union { uint64_t align; unsigned char bytes[262144]; } arena;
     const gi_config config = {2u, 32u, 16u, 1u};
     gi_edge edge;
     size_t need, alignment;

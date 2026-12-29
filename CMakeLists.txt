@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: LicenseRef-NEXORA-Evaluation-1.0
 cmake_minimum_required(VERSION 3.16)
 project(nexora-graph VERSION 0.1.0 LANGUAGES C)
 
@@ -13,13 +13,14 @@ option(NEXORA_BUILD_TESTS "Build selected deterministic regression tests" OFF)
 option(NEXORA_BUILD_EXAMPLES "Build the examples" OFF)
 option(NEXORA_BUILD_BENCHMARKS "Build benchmarks (not run by default)" OFF)
 option(NEXORA_BUILD_RESEARCH "Build historical experimental components and campaigns" OFF)
+option(NEXORA_BUILD_LONG_TESTS "Build long-running mutation fuzz campaigns" OFF)
 
 add_library(nexora_graph
   src/graph_intelligence.c
 )
 add_library(nexora::graph ALIAS nexora_graph)
 add_library(graph_intelligence ALIAS nexora_graph)
-set_target_properties(nexora_graph PROPERTIES EXPORT_NAME graph INTERFACE_NEXORA_LICENSE "Apache-2.0")
+set_target_properties(nexora_graph PROPERTIES EXPORT_NAME graph INTERFACE_NEXORA_LICENSE "LicenseRef-NEXORA-Evaluation-1.0")
 target_include_directories(nexora_graph
   PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -68,6 +69,19 @@ if(NEXORA_BUILD_TESTS)
     endif()
     add_test(NAME nexora_graph_test_config_matrix COMMAND nexora_graph_test_test_config_matrix)
   endif()
+endif()
+
+if(NEXORA_BUILD_LONG_TESTS)
+  enable_testing()
+  add_executable(nexora_graph_test_snapshot_fuzz tests/test_snapshot.c)
+  target_compile_definitions(nexora_graph_test_snapshot_fuzz PRIVATE GI_SNAPSHOT_LONG_FUZZ)
+  target_link_libraries(nexora_graph_test_snapshot_fuzz PRIVATE nexora_graph)
+  if(MSVC)
+    target_compile_options(nexora_graph_test_snapshot_fuzz PRIVATE /UNDEBUG /W4 /WX)
+  else()
+    target_compile_options(nexora_graph_test_snapshot_fuzz PRIVATE -UNDEBUG -Wall -Wextra -Wpedantic -Werror)
+  endif()
+  add_test(NAME nexora_graph_test_snapshot_fuzz COMMAND nexora_graph_test_snapshot_fuzz)
 endif()
 
 if(NEXORA_BUILD_EXAMPLES)
@@ -119,6 +133,12 @@ write_basic_package_version_file(
   VERSION ${PROJECT_VERSION}
   COMPATIBILITY SameMajorVersion
 )
+install(FILES
+  LICENSE
+  NOTICE
+  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/${PROJECT_NAME}
+)
+
 install(FILES
   ${CMAKE_CURRENT_BINARY_DIR}/nexora-graphConfig.cmake
   ${CMAKE_CURRENT_BINARY_DIR}/nexora-graphConfigVersion.cmake

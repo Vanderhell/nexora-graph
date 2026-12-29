@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: LicenseRef-NEXORA-Evaluation-1.0 */
 /* Synthetic byte event stream, intentionally small and deterministic. */
 #include "graph_intelligence.h"
 #include <stdint.h>
@@ -6,7 +7,7 @@
 
 int main(void) {
     gi_context *context = NULL;
-    union { max_align_t align; unsigned char bytes[262144]; } arena;
+    union { uint64_t align; unsigned char bytes[262144]; } arena;
     const gi_config config = {3u, 48u, 24u, 2u};
     const uint8_t events[] = {1u, 4u, 1u, 5u, 1u, 4u, 1u, 5u};
     gi_edge top[4];

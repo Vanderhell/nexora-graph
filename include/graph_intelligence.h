@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: LicenseRef-NEXORA-Evaluation-1.0 */
 #ifndef GRAPH_INTELLIGENCE_H
 #define GRAPH_INTELLIGENCE_H
 #include <stddef.h>

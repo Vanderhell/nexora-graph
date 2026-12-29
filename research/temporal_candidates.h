@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: LicenseRef-NEXORA-Evaluation-1.0 */
 #ifndef GI_RESEARCH_TEMPORAL_CANDIDATES_H
 #define GI_RESEARCH_TEMPORAL_CANDIDATES_H
 
